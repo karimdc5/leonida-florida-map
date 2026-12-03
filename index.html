@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="description" content="Unofficial fan atlas: find where a Florida address sits on the GTA VI Leonida map." />
+    <title>Leonida &amp; Florida Road Atlas</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the atlas</a>
+    <div class="page">
+      <header class="masthead">
+        <svg class="compass" viewBox="0 0 100 100" role="img" aria-label="Compass rose">
+          <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="1.5" />
+          <circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 3" />
+          <polygon points="50,8 56,50 50,92 44,50" fill="#2a1f1a" />
+          <polygon points="50,8 56,50 50,50" fill="#ff5c8a" />
+          <polygon points="50,92 44,50 50,50" fill="#ff8a3d" />
+          <polygon points="8,50 50,44 92,50 50,56" fill="#0c5b63" opacity="0.85" />
+          <circle cx="50" cy="50" r="4" fill="#f4e8d0" stroke="currentColor" />
+          <text x="50" y="6.5" text-anchor="middle" font-size="9" font-family="Georgia, serif" fill="currentColor">N</text>
+        </svg>
+        <div class="masthead-text">
+          <p class="kicker">A road atlas of two Floridas</p>
+          <h1>Leonida &amp; Florida Road Atlas</h1>
+          <p class="tagline">Find where a real Florida address sits on the community-drawn GTA&nbsp;VI map of Leonida.</p>
+        </div>
+      </header>
+
+      <nav class="index-tabs-wrap" aria-label="Atlas sections">
+        <div id="tabs" class="index-tabs" role="tablist" aria-label="Atlas sections">
+          <button type="button" role="tab" id="tab-find" aria-controls="panel-find" aria-selected="true" tabindex="0">Find a place</button>
+          <button type="button" role="tab" id="tab-overlay" aria-controls="panel-overlay" aria-selected="false" tabindex="-1">Overlay</button>
+          <button type="button" role="tab" id="tab-landmarks" aria-controls="panel-landmarks" aria-selected="false" tabindex="-1">Landmarks</button>
+          <button type="button" role="tab" id="tab-leonida" aria-controls="panel-leonida" aria-selected="false" tabindex="-1">Leonida only</button>
+        </div>
+      </nav>
+
+      <main id="main">
+        <section id="panel-find" class="panel" role="tabpanel" aria-labelledby="tab-find" tabindex="0">
+          <form id="search-form" class="search" novalidate>
+            <label for="search-input">Florida address</label>
+            <div class="search-row">
+              <input id="search-input" data-testid="search-input" type="search" autocomplete="off" spellcheck="false"
+                placeholder="e.g. 1020 Ocean Drive, Miami Beach" />
+              <button id="search-submit" type="submit" class="btn btn-primary">Search</button>
+              <button id="pin-centre" type="button" class="btn">Pin map centre</button>
+            </div>
+            <p id="search-note" class="note"></p>
+            <p id="search-error" class="error" role="alert" hidden></p>
+            <p id="search-status" class="status" role="status"></p>
+          </form>
+
+          <div class="find-layout">
+            <div class="plates">
+              <figure class="plate">
+                <figcaption><span class="plate-no">Plate I</span> Florida</figcaption>
+                <div class="plate-frame" data-slot="florida"><div id="florida-map" class="map"></div></div>
+              </figure>
+              <figure class="plate">
+                <figcaption><span class="plate-no">Plate II</span> Leonida</figcaption>
+                <div class="plate-frame" data-slot="leonida"><div id="leonida-map" class="map"></div></div>
+              </figure>
+            </div>
+            <aside class="sidebar">
+              <div id="result" class="result" data-testid="result" aria-live="polite"></div>
+              <div class="legend" role="group" aria-labelledby="legend-title">
+                <h2 id="legend-title" class="legend-title">Legend</h2>
+                <ul>
+                  <li><span class="key key-exact" aria-hidden="true"></span> Exact match pin</li>
+                  <li><span class="key key-approx" aria-hidden="true"></span> Approximate (your point)</li>
+                  <li><span class="key key-route" aria-hidden="true"></span> Route to the matched landmark</li>
+                  <li><span class="key key-dot" aria-hidden="true"></span> Verified building</li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="panel-overlay" class="panel" role="tabpanel" aria-labelledby="tab-overlay" tabindex="0" hidden>
+          <div class="overlay-controls">
+            <label for="overlay-opacity">Florida overlay opacity</label>
+            <input id="overlay-opacity" type="range" min="0" max="100" step="1" value="60" aria-label="Florida overlay opacity" />
+            <output id="overlay-opacity-value" for="overlay-opacity">60%</output>
+          </div>
+          <p class="note">The real Florida coastline, lined up on Leonida from verified Vice City and Vice Beach building pairs. A visual comparison only; results always come from verified matches.</p>
+          <figure class="plate plate-wide">
+            <figcaption><span class="plate-no">Plate III</span> Leonida with Florida overlay</figcaption>
+            <div class="plate-frame" data-slot="leonida"></div>
+          </figure>
+        </section>
+
+        <section id="panel-landmarks" class="panel" role="tabpanel" aria-labelledby="tab-landmarks" tabindex="0" hidden>
+          <div class="lm-layout">
+            <div class="lm-index">
+              <h2 class="lm-title">Gazetteer of verified buildings</h2>
+              <label for="lm-filter">Filter landmarks</label>
+              <input id="lm-filter" type="search" autocomplete="off" placeholder="Name, address or area" />
+              <p id="lm-count" class="note" aria-live="polite"></p>
+              <div id="lm-list" class="lm-list"></div>
+            </div>
+            <div class="plates plates-stack">
+              <figure class="plate">
+                <figcaption><span class="plate-no">Plate I</span> Florida</figcaption>
+                <div class="plate-frame" data-slot="florida"></div>
+              </figure>
+              <figure class="plate">
+                <figcaption><span class="plate-no">Plate II</span> Leonida</figcaption>
+                <div class="plate-frame" data-slot="leonida"></div>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section id="panel-leonida" class="panel" role="tabpanel" aria-labelledby="tab-leonida" tabindex="0" hidden>
+          <figure class="plate plate-wide">
+            <figcaption><span class="plate-no">Plate IV</span> Leonida</figcaption>
+            <div class="plate-frame plate-tall" data-slot="leonida"></div>
+          </figure>
+        </section>
+      </main>
+
+      <footer class="colophon">
+        <details id="privacy" class="privacy" data-testid="privacy-panel">
+          <summary id="privacy-summary"></summary>
+          <ul id="privacy-list"></ul>
+        </details>
+        <h2 class="colophon-title">Credits</h2>
+        <ul class="credits">
+          <li>GTA VI Map Tiles (CC BY 4.0) - <a href="https://map.gtadb.org">https://map.gtadb.org</a>, by gtadb.org and all contributors.</li>
+          <li>GTA VI Landmarks Data (CC BY 4.0) - <a href="https://map.gtadb.org">https://map.gtadb.org</a>, by gtadb.org and all contributors. Changes: filtered to verified Florida pairs and reviewed.</li>
+          <li>License: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Address search by <a href="https://nominatim.openstreetmap.org">OpenStreetMap Nominatim</a>, data &copy; OpenStreetMap contributors (ODbL).</li>
+        </ul>
+        <p class="disclaimer">Unofficial fan project, not affiliated with Rockstar Games or Take-Two Interactive.</p>
+        <p class="trademark">Grand Theft Auto, GTA and Rockstar Games are trademarks or registered trademarks of Take-Two Interactive Software, Inc. No official logos, fonts or map artwork are used.</p>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
