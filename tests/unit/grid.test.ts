@@ -22,14 +22,15 @@ describe("Yanis tile grid", () => {
     expect(tileIndex(4, L36.x, L36.y)).toEqual({ x: 35, y: 30 });
   });
 
-  it("tileUrl is relative and z,y,x ordered", () => {
-    expect(tileUrl(4, 35, 30)).toBe("tiles/leonida/4/4,30,35.jpg");
-    expect(tileUrl(0, 2, 1)).toBe("tiles/leonida/0/0,1,2.jpg");
-    expect(tileUrl(0, 0, 0).startsWith("/")).toBe(false);
+  it("tileUrl is under Vite base and z,y,x ordered", () => {
+    const base = import.meta.env.BASE_URL;
+    expect(base.endsWith("/")).toBe(true);
+    expect(tileUrl(4, 35, 30)).toBe(`${base}tiles/leonida/4/4,30,35.jpg`);
+    expect(tileUrl(0, 2, 1)).toBe(`${base}tiles/leonida/0/0,1,2.jpg`);
   });
 
   it.each([0, 4])("L36 tile at z%i exists in public/", (z) => {
     const { x, y } = tileIndex(z, L36.x, L36.y);
-    expect(existsSync(resolve(ROOT, "public", tileUrl(z, x, y)))).toBe(true);
+    expect(existsSync(resolve(ROOT, "public", tileUrl(z, x, y).slice(import.meta.env.BASE_URL.length)))).toBe(true);
   });
 });

@@ -19,7 +19,7 @@ export function tileIndex(z: number, gx: number, gy: number): { x: number; y: nu
   };
 }
 
-/** Relative URL (resolved against the page base) of a self-hosted tile. */
+/** Root-relative URL of a self-hosted tile, including Vite `base`. */
 export function tileUrl(z: number, x: number, y: number): string {
-  return `tiles/leonida/${z}/${z},${y},${x}.jpg`;
+  return `${import.meta.env.BASE_URL}tiles/leonida/${z}/${z},${y},${x}.jpg`;
 }

@@ -16,4 +16,6 @@ Static Vite + strict TypeScript + Leaflet app. No UI framework, no backend, no s
 - Matching order (`src/match.ts`): address/name -> building within 50 m (Exact) -> nearest (Approximate).
 - No Rockstar logos, fonts, official/"day" map tiles, trailer or screenshot images.
 - Keep credits (CC BY 4.0) and the "Unofficial fan project" disclaimer visible.
-- Don't publish, deploy to production or merge without the owner's OK.
+- Vite `base` is `/leonida-florida-map/` (GitHub Pages). Tile URLs use `import.meta.env.BASE_URL`.
+- Live CSP is the meta tag in `index.html` (Pages cannot set HTTP CSP; `frame-ancestors` cannot go in a meta tag).
+- Don't publish, deploy to production or merge without the owner's OK. Don't merge or push to main unless asked.

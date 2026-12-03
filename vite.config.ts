@@ -1,7 +1,9 @@
 import { defineConfig } from "vitest/config";
 
-/** Keep in sync with netlify.toml. */
-const CSP = [
+/** HTTP header for local `vite` / `vite preview` only. GitHub Pages cannot set CSP headers;
+ *  the live site relies on the <meta http-equiv> in index.html. `frame-ancestors` is valid
+ *  here but cannot be expressed in a meta tag, so it is not enforced on Pages. */
+const PREVIEW_CSP = [
   "default-src 'self'",
   "script-src 'self'",
   "style-src 'self' 'unsafe-inline'",
@@ -15,11 +17,12 @@ const CSP = [
 ].join("; ");
 
 const headers = {
-  "Content-Security-Policy": CSP,
+  "Content-Security-Policy": PREVIEW_CSP,
   "Referrer-Policy": "strict-origin-when-cross-origin",
 };
 
 export default defineConfig({
+  base: "/leonida-florida-map/",
   build: { target: "es2022" },
   server: { headers },
   preview: { headers },

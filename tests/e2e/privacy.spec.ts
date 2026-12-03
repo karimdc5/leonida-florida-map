@@ -19,9 +19,11 @@ test("no storage, same-origin only, one Nominatim call after submit", async ({ p
   let submitted = false;
   page.on("request", (r) => requests.push({ url: r.url(), afterSubmit: submitted }));
 
-  const resp = await page.goto("/");
-  const csp = resp!.headers()["content-security-policy"] ?? "";
+  await page.goto("/");
+  const csp = await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute("content");
   expect(csp).toContain("connect-src 'self' https://nominatim.openstreetmap.org");
+  // frame-ancestors is not valid in a meta CSP and is intentionally omitted.
+  expect(csp ?? "").not.toContain("frame-ancestors");
 
   // Every mode, plus a pin drop.
   await page.getByRole("tab", { name: "Leonida only" }).click();

@@ -1,10 +1,13 @@
+# Optional. The live site is GitHub Pages (karimdc5.github.io/leonida-florida-map).
+# GitHub Pages cannot send Content-Security-Policy HTTP headers; the policy lives in
+# a <meta http-equiv> in index.html. frame-ancestors cannot be set that way, so it is
+# not enforced on Pages. This file is kept in case a Netlify preview is connected later.
+# Referrer-Policy can still be sent as a header here; the page also has a referrer meta tag.
 [build]
   command = "npm run build"
   publish = "dist"
 
-# Keep in sync with vite.config.ts (server/preview headers).
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://nominatim.openstreetmap.org; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
     Referrer-Policy = "strict-origin-when-cross-origin"

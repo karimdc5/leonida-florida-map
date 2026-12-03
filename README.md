@@ -25,8 +25,10 @@ By Yanis, gtadb.org and all contributors. Changes are listed in [ATTRIBUTION.md]
 npm ci
 npm run dev          # local dev server
 npm run build        # typecheck + production build into dist/
-npm run preview      # serve dist/ on http://localhost:4173 (sends the CSP header)
+npm run preview      # serve dist/ at http://localhost:4173/leonida-florida-map/
 ```
+
+Vite `base` is `/leonida-florida-map/` so local preview and the live GitHub Pages site share the same paths.
 
 ## Checks
 
@@ -43,7 +45,13 @@ No environment variables or API keys are needed.
 
 ## Hosting
 
-Static site. `netlify.toml` sets the build (`npm run build`, publish `dist`) and the security headers. Connect the repo in Netlify (free tier) to get deploy previews.
+The live site is GitHub Pages: https://karimdc5.github.io/leonida-florida-map/
+
+A workflow in `.github/workflows/pages.yml` builds and deploys from the `feature/v1` branch (not `main`, until that is approved). Vite `base` is `/leonida-florida-map/`.
+
+GitHub Pages cannot send custom HTTP headers, so the Content-Security-Policy is a `<meta http-equiv>` in `index.html`. `frame-ancestors` cannot be set that way, so clickjacking protection is not enforced on Pages. Local `vite` / `vite preview` still send the full CSP (including `frame-ancestors`) as a header.
+
+`netlify.toml` is kept only in case a Netlify preview is connected later (build: `npm run build`, publish: `dist`). It no longer sets CSP, because the live policy lives in the page.
 
 ## Data
 
